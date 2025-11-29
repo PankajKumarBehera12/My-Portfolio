@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Pankaj Kumar Behera | Python & Django Developer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Portfolio of Pankaj Kumar Behera – Python, Django and Frontend Developer based in India."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #050816;
+        --bg-alt: #0f172a;
+        --card: #020617;
+        --text: #e5e7eb;
+        --muted: #9ca3af;
+        --accent: #38bdf8;
+        --accent-soft: rgba(56, 189, 248, 0.15);
+        --border: #1f2937;
+        --radius-lg: 16px;
+        --radius-full: 999px;
+        --shadow-soft: 0 24px 60px rgba(0, 0, 0, 0.45);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+          sans-serif;
+        background: radial-gradient(circle at top, #1e293b 0, #020617 40%);
+        color: var(--text);
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 24px 16px 48px;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 0 16px;
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: blur(18px);
+        background: linear-gradient(
+          to bottom,
+          rgba(15, 23, 42, 0.9),
+          transparent
+        );
+      }
+
+      .logo {
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        font-size: 14px;
+        text-transform: uppercase;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .logo-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--accent);
+        box-shadow: 0 0 16px rgba(56, 189, 248, 0.8);
+      }
+
+      nav {
+        display: flex;
+        gap: 16px;
+        font-size: 14px;
+      }
+
+      nav a {
+        padding: 6px 10px;
+        border-radius: 999px;
+        color: var(--muted);
+        transition: 0.18s ease;
+      }
+
+      nav a:hover {
+        color: var(--text);
+        background: rgba(15, 23, 42, 0.9);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2.6fr);
+        gap: 32px;
+        align-items: center;
+        padding: 32px 0 40px;
+      }
+
+      .hero-left h1 {
+        font-size: clamp(30px, 5vw, 42px);
+        line-height: 1.1;
+        margin-bottom: 12px;
+      }
+
+      .hero-left h1 span {
+        color: var(--accent);
+      }
+
+      .hero-left p {
+        color: var(--muted);
+        margin-bottom: 18px;
+        max-width: 520px;
+      }
+      .profile-photo-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+
+      .profile-photo {
+        width: 160px;
+        height: 160px;
+        object-fit: cover;
+        border-radius: 999px;
+        border: 3px solid rgba(56, 189, 248, 0.6);
+        box-shadow: 0 0 25px rgba(56, 189, 248, 0.35);
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: var(--radius-full);
+        font-size: 12px;
+        background: rgba(15, 23, 42, 0.8);
+        border: 1px solid rgba(55, 65, 81, 0.8);
+        color: var(--muted);
+        margin-bottom: 12px;
+      }
+
+      .pill-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: #22c55e;
+        box-shadow: 0 0 12px rgba(34, 197, 94, 0.9);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .btn-primary {
+        padding: 9px 18px;
+        border-radius: var(--radius-full);
+        border: none;
+        background: linear-gradient(120deg, #38bdf8, #6366f1);
+        color: white;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        box-shadow: 0 16px 40px rgba(37, 99, 235, 0.5);
+        transition: transform 0.16s ease, box-shadow 0.16s ease;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 20px 60px rgba(37, 99, 235, 0.7);
+      }
+
+      .btn-ghost {
+        padding: 9px 16px;
+        border-radius: var(--radius-full);
+        border: 1px solid rgba(75, 85, 99, 0.9);
+        background: rgba(15, 23, 42, 0.75);
+        color: var(--muted);
+        font-size: 14px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: 0.16s ease;
+      }
+
+      .btn-ghost:hover {
+        color: var(--text);
+        border-color: var(--accent);
+      }
+
+      .hero-right {
+        background: radial-gradient(
+            circle at top left,
+            rgba(56, 189, 248, 0.2),
+            transparent
+          ),
+          radial-gradient(
+            circle at bottom right,
+            rgba(129, 140, 248, 0.18),
+            transparent
+          ),
+          var(--bg-alt);
+        border-radius: 26px;
+        padding: 18px 16px 18px;
+        box-shadow: var(--shadow-soft);
+        border: 1px solid rgba(15, 23, 42, 0.9);
+      }
+
+      .badge-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+
+      .badge {
+        font-size: 11px;
+        padding: 4px 9px;
+        border-radius: 999px;
+        border: 1px solid rgba(55, 65, 81, 0.9);
+        color: var(--muted);
+        background: #020617;
+      }
+
+      .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 6px;
+      }
+
+      .stat-card {
+        background: rgba(15, 23, 42, 0.9);
+        border-radius: 14px;
+        padding: 10px 12px;
+        border: 1px solid rgba(31, 41, 55, 0.9);
+      }
+
+      .stat-value {
+        font-size: 18px;
+        font-weight: 600;
+      }
+
+      .stat-label {
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      section {
+        margin-top: 40px;
+      }
+
+      h2.section-title {
+        font-size: 20px;
+        margin-bottom: 14px;
+      }
+
+      .section-sub {
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 14px;
+      }
+
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 14px;
+      }
+
+      .card {
+        background: var(--card);
+        border-radius: var(--radius-lg);
+        padding: 14px 14px 16px;
+        border: 1px solid var(--border);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+      }
+
+      .card h3 {
+        font-size: 15px;
+        margin-bottom: 4px;
+      }
+
+      .card p {
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+
+      .tag-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 4px;
+      }
+
+      .tag {
+        font-size: 11px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(55, 65, 81, 0.9);
+        color: var(--muted);
+      }
+
+      .experience-item {
+        margin-bottom: 12px;
+        padding-bottom: 10px;
+        border-bottom: 1px dashed rgba(55, 65, 81, 0.8);
+      }
+
+      .experience-item:last-child {
+        border-bottom: none;
+      }
+
+      .exp-title {
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .exp-meta {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      ul {
+        padding-left: 18px;
+        margin-top: 6px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      footer {
+        margin-top: 40px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(31, 41, 55, 0.9);
+        font-size: 12px;
+        color: var(--muted);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .footer-links a {
+        color: var(--muted);
+      }
+
+      @media (max-width: 768px) {
+        .hero {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 6px;
+        }
+        nav {
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="logo">
+          <span class="logo-dot"></span>
+          Pankaj&nbsp;Behera
+        </div>
+        <nav>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      <main>
+        <!-- HERO -->
+        <!-- HERO -->
+        <section class="hero">
+          <div class="hero-left">
+            <div class="pill">
+              <span class="pill-dot"></span>
+              Open to Python / Django roles in Bangalore
+            </div>
+            <h1>Python &amp; <span>Django</span> Developer</h1>
+            <p>
+              I’m <strong>Pankaj Kumar Behera</strong>, a software engineer with
+              <strong>1.5 years of experience</strong> building full-stack web
+              applications using Python, Django, HTML, CSS, JavaScript, Tailwind
+              and Bootstrap.
+            </p>
+            <p>
+              I enjoy creating clean, scalable backends and responsive,
+              user-friendly interfaces.
+            </p>
+            <div class="hero-actions">
+              <a href="#contact"
+                ><button class="btn-primary">Hire me</button></a
+              >
+              <a
+                href="https://github.com/PankajKumarBehera12"
+                target="_blank"
+                rel="noopener"
+              >
+                <button class="btn-ghost">GitHub Profile ↗</button>
+              </a>
+            </div>
+          </div>
+
+          <!-- 🔥 PHOTO SECTION ADDED -->
+          <div class="hero-right">
+            <div class="profile-photo-wrapper">
+              <!-- Replace profile.jpg with your image name -->
+              <img
+                src="pankaj.jpg"
+                alt="Profile Photo of Pankaj"
+                class="profile-photo"
+              />
+            </div>
+
+            <div class="badge-row">
+              <div class="badge">Python</div>
+              <div class="badge">Django</div>
+              <div class="badge">MySQL</div>
+              <div class="badge">Tailwind CSS</div>
+              <div class="badge">JavaScript</div>
+            </div>
+
+            <div class="stat-grid">
+              <div class="stat-card">
+                <div class="stat-value">1.5+ yrs</div>
+                <div class="stat-label">Web Dev Experience</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">4+</div>
+                <div class="stat-label">End-to-end Projects</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">1000+</div>
+                <div class="stat-label">Concurrent users supported</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">B.Tech</div>
+                <div class="stat-label">CSE, GITA College</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about">
+          <h2 class="section-title">About</h2>
+          <p class="section-sub">
+            Software Engineer focused on Python &amp; Django backend, with
+            strong frontend fundamentals.
+          </p>
+          <p class="section-sub">
+            I’ve worked on online interview systems, food ordering platforms,
+            e-commerce sites and chatbots, handling both the server-side logic
+            and the user interface. I’m currently looking for opportunities as a
+            Python Developer / Software Engineer in Bangalore.
+          </p>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills">
+          <h2 class="section-title">Skills</h2>
+          <p class="section-sub">
+            Core technologies and tools I use regularly.
+          </p>
+          <div class="card-grid">
+            <div class="card">
+              <h3>Backend</h3>
+              <p>
+                APIs, authentication, business logic and database integration.
+              </p>
+              <div class="tag-row">
+                <span class="tag">Python</span>
+                <span class="tag">Django</span>
+                <span class="tag">REST APIs</span>
+                <span class="tag">MySQL</span>
+                <span class="tag">ORM</span>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Frontend</h3>
+              <p>Responsive, accessible, user-friendly web interfaces.</p>
+              <div class="tag-row">
+                <span class="tag">HTML5</span>
+                <span class="tag">CSS3</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">Tailwind CSS</span>
+                <span class="tag">Bootstrap</span>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Practices &amp; Tools</h3>
+              <p>Modern workflows for building and shipping web apps.</p>
+              <div class="tag-row">
+                <span class="tag">Git</span>
+                <span class="tag">VS Code</span>
+                <span class="tag">Debugging</span>
+                <span class="tag">SDLC</span>
+                <span class="tag">Agile</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects">
+          <h2 class="section-title">Projects</h2>
+          <p class="section-sub">
+            Selected work demonstrating my experience with Python, Django and
+            frontend technologies.
+          </p>
+          <div class="card-grid">
+            <div class="card">
+              <h3>Online Interview System</h3>
+              <p>
+                Full-stack web app for remote interviews with role-based access
+                (admin, interviewer, candidate), scheduling and evaluation.
+              </p>
+              <div class="tag-row">
+                <span class="tag">Python</span>
+                <span class="tag">Django</span>
+                <span class="tag">SQL</span>
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Online Food Ordering (Food Panda clone)</h3>
+              <p>
+                Web-based ordering system with digital menu, cart, and order
+                management, built with Django and a responsive frontend.
+              </p>
+              <div class="tag-row">
+                <span class="tag">Django</span>
+                <span class="tag">Tailwind CSS</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">MySQL</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Shopping Site</h3>
+              <p>
+                Frontend e-commerce UI with product listing, categories and cart
+                behavior implemented in JavaScript.
+              </p>
+              <div class="tag-row">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">JavaScript</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>My Chat Bot</h3>
+              <p>
+                Browser-based chatbot that responds with time, date and weather
+                information using JavaScript and external APIs.
+              </p>
+              <div class="tag-row">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">APIs</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section id="experience">
+          <h2 class="section-title">Experience</h2>
+          <div class="experience-item">
+            <div class="exp-title">Web Developer – OneStop</div>
+            <div class="exp-meta">
+              Apr 2023 – Sept 2024 · Bhubaneswar, India
+            </div>
+            <ul>
+              <li>
+                Contributed to an online shopping platform focused on
+                performance and user experience.
+              </li>
+              <li>
+                Helped support over 1,000 simultaneous users without noticeable
+                performance issues.
+              </li>
+              <li>
+                Worked on both frontend (HTML, CSS, JS) and backend (Django,
+                MySQL) features.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact">
+          <h2 class="section-title">Contact</h2>
+          <p class="section-sub">
+            Interested in working together or hiring me for a Python / Django
+            role? Let’s connect.
+          </p>
+          <div class="card">
+            <p><strong>Name:</strong> Pankaj Kumar Behera</p>
+            <p>
+              <strong>Email:</strong>
+              <a href="mailto:pankajkumarbehera083@gmail.com"
+                >pankajkumarbehera083@gmail.com</a
+              >
+            </p>
+            <p>
+              <strong>Phone:</strong>
+              <a href="tel:+918260534262">+91 82605 34262</a>
+            </p>
+            <p>
+              <strong>Location:</strong> Bhubaneswar, Odisha · Open to Bangalore
+              roles
+            </p>
+            <p>
+              <strong>GitHub:</strong>
+              <a
+                href="https://github.com/PankajKumarBehera12"
+                target="_blank"
+                rel="noopener"
+              >
+                github.com/PankajKumarBehera12</a
+              >
+            </p>
+            <p>
+              <strong>LinkedIn:</strong>
+              <a
+                href="https://www.linkedin.com/in/pankaj-kumar-behera-b82114227/"
+                target="_blank"
+                rel="noopener"
+              >
+                linkedin.com/in/pankaj-kumar-behera-b82114227/</a
+              >
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div>
+          © <span id="year"></span> Pankaj Kumar Behera. All rights reserved.
+        </div>
+        <div class="footer-links">
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
